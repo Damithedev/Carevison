@@ -1,0 +1,15 @@
+# macOS and editor files
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Dashboard working files (created when the server runs)
+dashboard/cache/
+dashboard/uploads/
+dashboard/jobs/
+
+# Claude Code local settings
+.claude/settings.local.json
