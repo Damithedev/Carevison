@@ -34,12 +34,12 @@ and the file `yolov8n-pose.pt` in the repository root. The page's status line sa
 
 | Tab | What it is for |
 | --- | --- |
+| **Live video** (opens first) | Choose a clip from `vision-worker/videos/` or upload one, pick a configuration and thresholds, then watch the clip with the alarms marked on a timeline. |
 | **Results** | One dataset and one merge setting at a time, with every configuration: falls detected, sensitivity, specificity, precision, F1, false alarms per hour, and latency. 95% confidence intervals are shown in brackets. |
 | **Compare scenarios** | Pick up to six scenarios and plot sensitivity against false alarms per hour (log scale, with intervals). Circles are UR Fall; triangles are Le2i. |
 | **Threshold sweep** | Vary one threshold at a time with the others at their defaults. The sweep describes sensitivity only; it was run after the configurations were fixed and is not used to choose thresholds. |
 | **Le2i by scene** | Le2i results split by annotated scene (Coffee room 01 and 02, Home 01 and 02). Distance and lighting are not recorded in the dataset, so scene is the only grouping. |
 | **Paired tests** | Exact McNemar tests on which falls each pair of configurations detects. |
-| **Live video** | Choose a clip from `vision-worker/videos/` or upload one, pick a configuration and thresholds, and see the alarms with a frame from each one. |
 
 All Results, Compare, Sweep, Le2i and Paired numbers are read from `thesis/results/final/`. The
 browser does not recalculate them.
@@ -53,7 +53,11 @@ on the chosen video, then applies the fall rules with the thresholds you enter. 
   detections are cached in `dashboard/cache/`, so running other thresholds or another configuration
   on the same clip only reapplies the rules. On the development Mac the detector and tracker ran at
   about 32 frames per second.
-- Only one analysis runs at a time. The page shows progress and then the alarms.
+- Only one analysis runs at a time. The page shows progress and then the result.
+- The result includes the clip with the skeletons drawn. A red banner shows on each frame where an
+  alarm is active, and red marks on the timeline show when the alarms were. Click a mark or a Play
+  button to jump there. The annotated video is written as H.264 so the browser can play it. Where
+  OpenCV cannot write H.264, the page shows the alarm times without the video.
 - An uploaded video is kept in `dashboard/uploads/`. The limit is 300 MB.
 - There are no labels for these clips, so the page lists alarms but does not score them.
 - "Join alarms one second apart" merges alarms on the same track that are one second apart or less.

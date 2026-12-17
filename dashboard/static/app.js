@@ -463,19 +463,45 @@
     </div>`;
     const p = result.params;
     const settings = `<p class="muted small">Thresholds: angle increase ${p.angle_increase}°, tilt ${p.tilt}°, angle change ${p.angle_change}°, movement ${p.movement} px${result.merge ? ' · alarms one second apart joined' : ''}. Ldev ${num(result.ldev_px, 2)} px.</p>`;
+    const duration = Number(result.duration_s) || 0;
+    const at = (t) => (duration ? Math.min(100, Math.max(0, (t / duration) * 100)) : 0);
+    const player = result.video_url
+      ? `<div class="player">
+          <video id="result-video" controls preload="metadata" src="${esc(result.video_url)}"></video>
+          <div class="timeline" aria-label="Timeline with the alarm times">
+            ${alarms.map((a) => `<button type="button" class="mark" data-jump="${a.start_s}"
+              style="left:${at(a.start_s)}%;width:${Math.max(0.8, at(a.end_s) - at(a.start_s))}%"
+              title="Alarm ${a.index + 1}: ${num(a.start_s, 2)} s to ${num(a.end_s, 2)} s"
+              aria-label="Alarm ${a.index + 1} from ${num(a.start_s, 2)} to ${num(a.end_s, 2)} seconds"></button>`).join('')}
+            <span class="playhead" id="playhead"></span>
+          </div>
+          <p class="muted small">Red marks on the timeline show when an alarm was active. Click a mark or a Play button to jump there. The red banner in the video shows the same thing frame by frame.</p>
+        </div>`
+      : '<p class="notice">The annotated video could not be written on this computer, so only the alarm times are shown.</p>';
     const table = alarms.length
-      ? `<table><thead><tr><th class="num">#</th><th class="num">Track</th><th class="num">Starts</th><th class="num">Ends</th><th class="num">Frames</th></tr></thead><tbody>
+      ? `<table><thead><tr><th class="num">#</th><th class="num">Track</th><th class="num">Starts</th><th class="num">Ends</th><th class="num">Frames</th><th></th></tr></thead><tbody>
           ${alarms.map((a) => `<tr><td class="num">${a.index + 1}</td><td class="num">${a.track}</td>
           <td class="num">${num(a.start_s, 2)} s</td><td class="num">${num(a.end_s, 2)} s</td>
-          <td class="num">${a.start_frame}–${a.end_frame}</td></tr>`).join('')}</tbody></table>`
+          <td class="num">${a.start_frame}–${a.end_frame}</td>
+          <td>${result.video_url ? `<button type="button" class="link" data-jump="${a.start_s}">Play</button>` : ''}</td></tr>`).join('')}</tbody></table>`
       : '<p class="muted">No alarms with these settings.</p>';
     const thumbs = alarms.filter((a) => a.thumb).map((a) => `<figure>
         <img src="${a.thumb}" alt="Alarm ${a.index + 1}" loading="lazy">
         <figcaption>Alarm ${a.index + 1}: track ${a.track} at ${num(a.start_s, 2)} s</figcaption></figure>`).join('');
     $('#live-result').innerHTML = `<h2>Result</h2>
       <p class="muted small">${esc(result.video.split(':')[1])} · no ground truth for this clip, so the alarms are shown but not scored.</p>
-      ${stats}${settings}${table}
+      ${player}${stats}${settings}${table}
       ${thumbs ? `<h3 style="margin-top:16px">Alarm frames</h3><div class="thumbs">${thumbs}</div>` : ''}`;
+
+    const video = document.getElementById('result-video');
+    if (video) {
+      const jump = (t) => { video.currentTime = Number(t); video.play().catch(() => {}); };
+      document.querySelectorAll('#live-result [data-jump]').forEach((b) => b.addEventListener('click', () => jump(b.dataset.jump)));
+      video.addEventListener('timeupdate', () => {
+        const head = document.getElementById('playhead');
+        if (head && video.duration) head.style.left = `${(video.currentTime / video.duration) * 100}%`;
+      });
+    }
   }
 
   function renderRuns() {
@@ -608,8 +634,8 @@
     });
     $('#runs-clear').addEventListener('click', () => { state.runs = []; renderRuns(); });
 
-    const start = (location.hash || '#results').slice(1);
-    showView(['results', 'compare', 'sweep', 'scenes', 'paired', 'live'].includes(start) ? start : 'results');
+    const start = (location.hash || '#live').slice(1);
+    showView(['live', 'results', 'compare', 'sweep', 'scenes', 'paired'].includes(start) ? start : 'live');
   }
 
   document.addEventListener('DOMContentLoaded', init);

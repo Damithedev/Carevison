@@ -114,6 +114,48 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def send_video(self, path):
+        """Serve an MP4 with HTTP range support, so the browser can seek along the timeline."""
+        if not os.path.isfile(path):
+            return self.send_json({"error": "not found"}, 404)
+        size = os.path.getsize(path)
+        start, end, code = 0, size - 1, 200
+        match = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "").strip())
+        if match and (match.group(1) or match.group(2)):
+            if match.group(1):
+                start = int(match.group(1))
+                end = int(match.group(2)) if match.group(2) else size - 1
+            else:                                   # suffix range: the last N bytes
+                start = max(size - int(match.group(2)), 0)
+            end = min(end, size - 1)
+            if start > end:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.end_headers()
+                return
+            code = 206
+        length = end - start + 1
+        self.send_response(code)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(length))
+        if code == 206:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Cache-Control", "no-cache")
+        self.end_headers()
+        try:
+            with open(path, "rb") as f:
+                f.seek(start)
+                remaining = length
+                while remaining > 0:
+                    chunk = f.read(min(1 << 20, remaining))
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+                    remaining -= len(chunk)
+        except (BrokenPipeError, ConnectionResetError):
+            pass                                    # the browser stopped reading (for example, a seek)
+
     def read_json_body(self):
         length = int(self.headers.get("Content-Length") or 0)
         if length <= 0 or length > 1_000_000:
@@ -147,6 +189,9 @@ class Handler(BaseHTTPRequestHandler):
             m = re.fullmatch(r"/api/jobs/([0-9a-f]{12})/thumb/(\d+)\.jpg", path)
             if m and JOB_ID.match(m.group(1)):
                 return self.send_file(live.job_thumb_path(m.group(1), m.group(2)), "image/jpeg")
+            m = re.fullmatch(r"/api/jobs/([0-9a-f]{12})/video\.mp4", path)
+            if m and JOB_ID.match(m.group(1)):
+                return self.send_video(live.job_video_path(m.group(1)))
             return self.send_json({"error": "not found"}, 404)
         except FileNotFoundError as exc:
             return self.send_json({"error": str(exc)}, 404)

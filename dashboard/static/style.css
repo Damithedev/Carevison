@@ -160,5 +160,13 @@ fieldset.params legend { color: var(--muted); font-size: 13px; padding: 0 6px; d
 .thumbs figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0b1020; }
 .thumbs img { width: 100%; display: block; }
 .thumbs figcaption { font-size: 12px; color: var(--muted); padding: 6px 8px; background: #fff; }
+.player { margin: 12px 0 18px; }
+.player video { width: 100%; max-height: 440px; background: #0b1020; border-radius: 10px; display: block; }
+.timeline { position: relative; height: 26px; margin-top: 10px; background: #e4e7ec; border-radius: 6px; }
+.timeline .mark { position: absolute; top: 3px; bottom: 3px; min-width: 6px; background: #dc2626; border: 0; border-radius: 3px; padding: 0; cursor: pointer; }
+.timeline .mark:hover, .timeline .mark:focus-visible { background: #991b1b; outline: 2px solid #111827; outline-offset: 1px; }
+.timeline .playhead { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #111827; left: 0; pointer-events: none; }
+button.link { background: none; border: 0; color: var(--accent); cursor: pointer; font: inherit; padding: 0; }
+button.link:hover { text-decoration: underline; }
 
 footer { color: var(--muted); font-size: 12px; text-align: center; padding: 18px 28px 28px; }

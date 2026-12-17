@@ -31,6 +31,7 @@ RESULTS = os.path.join(REPO, "thesis", "results", "final")
 CACHE = os.path.join(HERE, "cache")      # detections per video (not committed)
 JOBS_DIR = os.path.join(HERE, "jobs")    # thumbnails per job (not committed)
 SHOW_THUMBS = 12                          # alarm thumbnails kept per job
+ANNOTATED_VIDEO = "annotated.mp4"         # the clip with alarms drawn, one per job
 
 CONFIGS = {
     "C1": "Raw pixels, no stillness check (the application's rules)",
@@ -137,10 +138,11 @@ def apply_rules(data, config, params, merge):
     return sorted(episodes, key=lambda e: (e["start"], e["track"]))
 
 
-def _draw(img, dets, alarm_track, caption):
+def _draw(img, dets, alarm_tracks, caption, alarm_on=False):
+    """Draw the detections on a frame. Tracks in alarm_tracks are red; the banner is red when alarm_on."""
     import cv2
     for tid, kp, box in dets:
-        colour = (60, 60, 230) if tid == alarm_track else (90, 200, 90)     # BGR
+        colour = (60, 60, 230) if tid in alarm_tracks else (90, 200, 90)     # BGR
         if box is not None:
             x1, y1, x2, y2 = [int(v) for v in box]
             cv2.rectangle(img, (x1, y1), (x2, y2), colour, 2)
@@ -153,9 +155,51 @@ def _draw(img, dets, alarm_track, caption):
         for x, y in kp:
             if x > 0 and y > 0:
                 cv2.circle(img, (int(x), int(y)), 3, colour, -1)
-    cv2.rectangle(img, (0, 0), (img.shape[1], 34), (0, 0, 0), -1)
+    banner = (40, 30, 170) if alarm_on else (0, 0, 0)                  # BGR: dark red or black
+    cv2.rectangle(img, (0, 0), (img.shape[1], 34), banner, -1)
     cv2.putText(img, caption, (10, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
     return img
+
+
+def write_annotated_video(video_path, data, episodes, job_dir):
+    """Write the whole clip with the skeletons drawn and a red banner on each frame where an alarm is active.
+
+    Returns the file name inside job_dir, or None if this OpenCV build cannot write H.264, which the
+    browser needs in order to play the file.
+    """
+    import cv2
+    os.makedirs(job_dir, exist_ok=True)
+    out_path = os.path.join(job_dir, ANNOTATED_VIDEO)
+    by_number = {n: dets for n, dets in data["frames"]}
+    cap = cv2.VideoCapture(video_path)
+    if not cap.isOpened():
+        return None
+    writer = None
+    try:
+        n = 0
+        while True:
+            ok, img = cap.read()
+            if not ok or img is None:
+                break
+            n += 1
+            active = [ep for ep in episodes if ep["start"] <= n <= ep["end"]]
+            seconds = (n - 1) / data["fps"]
+            if active:
+                caption = f"FALL ALARM on track {active[0]['track']}    {seconds:.2f} s"
+            else:
+                caption = f"No alarm    {seconds:.2f} s"
+            img = _draw(img, by_number.get(n, []), {ep["track"] for ep in active}, caption, alarm_on=bool(active))
+            if writer is None:
+                h, w = img.shape[:2]
+                writer = cv2.VideoWriter(out_path, cv2.VideoWriter_fourcc(*"avc1"), data["fps"], (w, h))
+                if not writer.isOpened():
+                    return None
+            writer.write(img)
+    finally:
+        cap.release()
+        if writer is not None:
+            writer.release()
+    return ANNOTATED_VIDEO if writer is not None and os.path.exists(out_path) else None
 
 
 def write_thumbnails(video_path, data, episodes, job_dir):
@@ -172,7 +216,7 @@ def write_thumbnails(video_path, data, episodes, job_dir):
             if not ok or img is None:
                 continue
             caption = f"Alarm on track {ep['track']} at {(ep['start'] - 1) / data['fps']:.2f} s"
-            img = _draw(img, by_number.get(ep["start"], []), ep["track"], caption)
+            img = _draw(img, by_number.get(ep["start"], []), {ep["track"]}, caption, alarm_on=True)
             path = os.path.join(job_dir, f"{i}.jpg")
             cv2.imwrite(path, img, [cv2.IMWRITE_JPEG_QUALITY, 85])
             written.append(i)
@@ -231,6 +275,12 @@ class JobManager:
         progress(0.92, "Drawing alarm frames")
         job_dir = os.path.join(JOBS_DIR, job_id)
         thumbs = set(write_thumbnails(video_path, data, episodes, job_dir))
+        progress(0.95, "Writing the annotated video")
+        try:
+            video_file = write_annotated_video(video_path, data, episodes, job_dir)
+        except Exception:                                # the alarm list is still useful without the video
+            traceback.print_exc()
+            video_file = None
         alarms = []
         for i, ep in enumerate(episodes):
             alarms.append({
@@ -257,6 +307,7 @@ class JobManager:
             "people_tracked": len(tracks),
             "ldev_px": ldev_value(),
             "detections_cached": cached,
+            "video_url": f"/api/jobs/{job_id}/video.mp4" if video_file else None,
             "alarms": alarms,
         }
         self._set(job_id, status="done", progress=1.0,
@@ -286,3 +337,7 @@ def describe_parameters():
 
 def job_thumb_path(job_id, index):
     return os.path.join(JOBS_DIR, job_id, f"{int(index)}.jpg")
+
+
+def job_video_path(job_id):
+    return os.path.join(JOBS_DIR, job_id, ANNOTATED_VIDEO)
