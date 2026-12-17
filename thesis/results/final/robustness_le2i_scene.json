@@ -1,0 +1,552 @@
+{
+  "ldev_px": 298.23,
+  "fps": 25.0,
+  "window_s": 2.0,
+  "note": "Scenes are the only grouping the datasets support; distance and lighting are not recorded.",
+  "rows": [
+    {
+      "config": "C1",
+      "scenes": [
+        {
+          "scene": "Coffee_room_01",
+          "falls": 48,
+          "adl_videos": 0,
+          "TP": 10,
+          "FN": 38,
+          "FP": 2,
+          "repeat_alarms": 6,
+          "sensitivity": 0.208333,
+          "sensitivity_wilson95": [
+            0.117303,
+            0.342589
+          ],
+          "specificity": null,
+          "precision": 0.833333,
+          "precision_wilson95": [
+            0.551969,
+            0.953035
+          ],
+          "non_fall_hours": 0.1199,
+          "false_alarms_per_hour": 16.686753,
+          "false_alarms_per_hour_exact95": [
+            2.020843,
+            60.278288
+          ],
+          "latency_s_median": -0.54
+        },
+        {
+          "scene": "Coffee_room_02",
+          "falls": 14,
+          "adl_videos": 8,
+          "TP": 0,
+          "FN": 14,
+          "FP": 0,
+          "repeat_alarms": 0,
+          "sensitivity": 0.0,
+          "sensitivity_wilson95": [
+            0.0,
+            0.215311
+          ],
+          "specificity": 1.0,
+          "precision": null,
+          "precision_wilson95": null,
+          "non_fall_hours": 0.1343,
+          "false_alarms_per_hour": 0.0,
+          "false_alarms_per_hour_exact95": [
+            0.0,
+            27.45837
+          ],
+          "latency_s_median": null
+        },
+        {
+          "scene": "Home_01",
+          "falls": 30,
+          "adl_videos": 0,
+          "TP": 6,
+          "FN": 24,
+          "FP": 2,
+          "repeat_alarms": 4,
+          "sensitivity": 0.2,
+          "sensitivity_wilson95": [
+            0.095051,
+            0.373057
+          ],
+          "specificity": null,
+          "precision": 0.75,
+          "precision_wilson95": [
+            0.409275,
+            0.928521
+          ],
+          "non_fall_hours": 0.0586,
+          "false_alarms_per_hour": 34.129693,
+          "false_alarms_per_hour_exact95": [
+            4.133264,
+            123.288185
+          ],
+          "latency_s_median": 0.16
+        },
+        {
+          "scene": "Home_02",
+          "falls": 7,
+          "adl_videos": 23,
+          "TP": 0,
+          "FN": 7,
+          "FP": 4,
+          "repeat_alarms": 0,
+          "sensitivity": 0.0,
+          "sensitivity_wilson95": [
+            0.0,
+            0.35433
+          ],
+          "specificity": 0.869565,
+          "precision": 0.0,
+          "precision_wilson95": [
+            0.0,
+            0.489891
+          ],
+          "non_fall_hours": 0.0763,
+          "false_alarms_per_hour": 52.417006,
+          "false_alarms_per_hour_exact95": [
+            14.28187,
+            134.208355
+          ],
+          "latency_s_median": null
+        }
+      ],
+      "all_scenes": {
+        "falls": 99,
+        "adl_videos": 31,
+        "TP": 16,
+        "FN": 83,
+        "FP": 8,
+        "repeat_alarms": 10,
+        "sensitivity": 0.161616,
+        "sensitivity_wilson95": [
+          0.101999,
+          0.246512
+        ],
+        "specificity": 0.903226,
+        "precision": 0.666667,
+        "precision_wilson95": [
+          0.467063,
+          0.820278
+        ],
+        "non_fall_hours": 0.3891,
+        "false_alarms_per_hour": 20.55968,
+        "false_alarms_per_hour_exact95": [
+          8.876211,
+          40.510766
+        ],
+        "latency_s_median": -0.2
+      }
+    },
+    {
+      "config": "C2",
+      "scenes": [
+        {
+          "scene": "Coffee_room_01",
+          "falls": 48,
+          "adl_videos": 0,
+          "TP": 41,
+          "FN": 7,
+          "FP": 33,
+          "repeat_alarms": 53,
+          "sensitivity": 0.854167,
+          "sensitivity_wilson95": [
+            0.728328,
+            0.927518
+          ],
+          "specificity": null,
+          "precision": 0.554054,
+          "precision_wilson95": [
+            0.440931,
+            0.661842
+          ],
+          "non_fall_hours": 0.1199,
+          "false_alarms_per_hour": 275.331417,
+          "false_alarms_per_hour_exact95": [
+            189.525479,
+            386.667677
+          ],
+          "latency_s_median": -0.84
+        },
+        {
+          "scene": "Coffee_room_02",
+          "falls": 14,
+          "adl_videos": 8,
+          "TP": 12,
+          "FN": 2,
+          "FP": 15,
+          "repeat_alarms": 13,
+          "sensitivity": 0.857143,
+          "sensitivity_wilson95": [
+            0.600586,
+            0.959906
+          ],
+          "specificity": 0.375,
+          "precision": 0.444444,
+          "precision_wilson95": [
+            0.275859,
+            0.62687
+          ],
+          "non_fall_hours": 0.1343,
+          "false_alarms_per_hour": 111.653296,
+          "false_alarms_per_hour_exact95": [
+            62.491502,
+            184.155132
+          ],
+          "latency_s_median": -0.7
+        },
+        {
+          "scene": "Home_01",
+          "falls": 30,
+          "adl_videos": 0,
+          "TP": 17,
+          "FN": 13,
+          "FP": 85,
+          "repeat_alarms": 25,
+          "sensitivity": 0.566667,
+          "sensitivity_wilson95": [
+            0.391973,
+            0.726225
+          ],
+          "specificity": null,
+          "precision": 0.166667,
+          "precision_wilson95": [
+            0.106742,
+            0.250787
+          ],
+          "non_fall_hours": 0.0586,
+          "false_alarms_per_hour": 1450.511945,
+          "false_alarms_per_hour_exact95": [
+            1158.617423,
+            1793.580483
+          ],
+          "latency_s_median": -0.32
+        },
+        {
+          "scene": "Home_02",
+          "falls": 7,
+          "adl_videos": 23,
+          "TP": 4,
+          "FN": 3,
+          "FP": 41,
+          "repeat_alarms": 0,
+          "sensitivity": 0.571429,
+          "sensitivity_wilson95": [
+            0.250458,
+            0.84178
+          ],
+          "specificity": 0.478261,
+          "precision": 0.088889,
+          "precision_wilson95": [
+            0.035111,
+            0.207336
+          ],
+          "non_fall_hours": 0.0763,
+          "false_alarms_per_hour": 537.274316,
+          "false_alarms_per_hour_exact95": [
+            385.557325,
+            728.873276
+          ],
+          "latency_s_median": -0.44
+        }
+      ],
+      "all_scenes": {
+        "falls": 99,
+        "adl_videos": 31,
+        "TP": 74,
+        "FN": 25,
+        "FP": 174,
+        "repeat_alarms": 91,
+        "sensitivity": 0.747475,
+        "sensitivity_wilson95": [
+          0.653755,
+          0.822706
+        ],
+        "specificity": 0.451613,
+        "precision": 0.298387,
+        "precision_wilson95": [
+          0.244869,
+          0.358056
+        ],
+        "non_fall_hours": 0.3891,
+        "false_alarms_per_hour": 447.173044,
+        "false_alarms_per_hour_exact95": [
+          383.196669,
+          518.77641
+        ],
+        "latency_s_median": -0.64
+      }
+    },
+    {
+      "config": "C3",
+      "scenes": [
+        {
+          "scene": "Coffee_room_01",
+          "falls": 48,
+          "adl_videos": 0,
+          "TP": 5,
+          "FN": 43,
+          "FP": 1,
+          "repeat_alarms": 0,
+          "sensitivity": 0.104167,
+          "sensitivity_wilson95": [
+            0.045322,
+            0.221674
+          ],
+          "specificity": null,
+          "precision": 0.833333,
+          "precision_wilson95": [
+            0.436497,
+            0.969947
+          ],
+          "non_fall_hours": 0.1199,
+          "false_alarms_per_hour": 8.343376,
+          "false_alarms_per_hour_exact95": [
+            0.211236,
+            46.486317
+          ],
+          "latency_s_median": -0.04
+        },
+        {
+          "scene": "Coffee_room_02",
+          "falls": 14,
+          "adl_videos": 8,
+          "TP": 0,
+          "FN": 14,
+          "FP": 0,
+          "repeat_alarms": 0,
+          "sensitivity": 0.0,
+          "sensitivity_wilson95": [
+            0.0,
+            0.215311
+          ],
+          "specificity": 1.0,
+          "precision": null,
+          "precision_wilson95": null,
+          "non_fall_hours": 0.1343,
+          "false_alarms_per_hour": 0.0,
+          "false_alarms_per_hour_exact95": [
+            0.0,
+            27.45837
+          ],
+          "latency_s_median": null
+        },
+        {
+          "scene": "Home_01",
+          "falls": 30,
+          "adl_videos": 0,
+          "TP": 3,
+          "FN": 27,
+          "FP": 2,
+          "repeat_alarms": 0,
+          "sensitivity": 0.1,
+          "sensitivity_wilson95": [
+            0.0346,
+            0.256211
+          ],
+          "specificity": null,
+          "precision": 0.6,
+          "precision_wilson95": [
+            0.230724,
+            0.882379
+          ],
+          "non_fall_hours": 0.0586,
+          "false_alarms_per_hour": 34.129693,
+          "false_alarms_per_hour_exact95": [
+            4.133264,
+            123.288185
+          ],
+          "latency_s_median": 0.92
+        },
+        {
+          "scene": "Home_02",
+          "falls": 7,
+          "adl_videos": 23,
+          "TP": 0,
+          "FN": 7,
+          "FP": 1,
+          "repeat_alarms": 0,
+          "sensitivity": 0.0,
+          "sensitivity_wilson95": [
+            0.0,
+            0.35433
+          ],
+          "specificity": 0.956522,
+          "precision": 0.0,
+          "precision_wilson95": [
+            0.0,
+            0.793451
+          ],
+          "non_fall_hours": 0.0763,
+          "false_alarms_per_hour": 13.104252,
+          "false_alarms_per_hour_exact95": [
+            0.331771,
+            73.012217
+          ],
+          "latency_s_median": null
+        }
+      ],
+      "all_scenes": {
+        "falls": 99,
+        "adl_videos": 31,
+        "TP": 8,
+        "FN": 91,
+        "FP": 4,
+        "repeat_alarms": 0,
+        "sensitivity": 0.080808,
+        "sensitivity_wilson95": [
+          0.041514,
+          0.151418
+        ],
+        "specificity": 0.967742,
+        "precision": 0.666667,
+        "precision_wilson95": [
+          0.390622,
+          0.86188
+        ],
+        "non_fall_hours": 0.3891,
+        "false_alarms_per_hour": 10.27984,
+        "false_alarms_per_hour_exact95": [
+          2.80091,
+          26.320473
+        ],
+        "latency_s_median": 0.4
+      }
+    },
+    {
+      "config": "C4",
+      "scenes": [
+        {
+          "scene": "Coffee_room_01",
+          "falls": 48,
+          "adl_videos": 0,
+          "TP": 3,
+          "FN": 45,
+          "FP": 0,
+          "repeat_alarms": 0,
+          "sensitivity": 0.0625,
+          "sensitivity_wilson95": [
+            0.021483,
+            0.168354
+          ],
+          "specificity": null,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.438503,
+            1.0
+          ],
+          "non_fall_hours": 0.1199,
+          "false_alarms_per_hour": 0.0,
+          "false_alarms_per_hour_exact95": [
+            0.0,
+            30.777709
+          ],
+          "latency_s_median": 0.52
+        },
+        {
+          "scene": "Coffee_room_02",
+          "falls": 14,
+          "adl_videos": 8,
+          "TP": 1,
+          "FN": 13,
+          "FP": 0,
+          "repeat_alarms": 0,
+          "sensitivity": 0.071429,
+          "sensitivity_wilson95": [
+            0.012722,
+            0.314687
+          ],
+          "specificity": 1.0,
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.206549,
+            1.0
+          ],
+          "non_fall_hours": 0.1343,
+          "false_alarms_per_hour": 0.0,
+          "false_alarms_per_hour_exact95": [
+            0.0,
+            27.45837
+          ],
+          "latency_s_median": 0.6
+        },
+        {
+          "scene": "Home_01",
+          "falls": 30,
+          "adl_videos": 0,
+          "TP": 0,
+          "FN": 30,
+          "FP": 0,
+          "repeat_alarms": 0,
+          "sensitivity": 0.0,
+          "sensitivity_wilson95": [
+            0.0,
+            0.113513
+          ],
+          "specificity": null,
+          "precision": null,
+          "precision_wilson95": null,
+          "non_fall_hours": 0.0586,
+          "false_alarms_per_hour": 0.0,
+          "false_alarms_per_hour_exact95": [
+            0.0,
+            62.950161
+          ],
+          "latency_s_median": null
+        },
+        {
+          "scene": "Home_02",
+          "falls": 7,
+          "adl_videos": 23,
+          "TP": 0,
+          "FN": 7,
+          "FP": 0,
+          "repeat_alarms": 0,
+          "sensitivity": 0.0,
+          "sensitivity_wilson95": [
+            0.0,
+            0.35433
+          ],
+          "specificity": 1.0,
+          "precision": null,
+          "precision_wilson95": null,
+          "non_fall_hours": 0.0763,
+          "false_alarms_per_hour": 0.0,
+          "false_alarms_per_hour_exact95": [
+            0.0,
+            48.340004
+          ],
+          "latency_s_median": null
+        }
+      ],
+      "all_scenes": {
+        "falls": 99,
+        "adl_videos": 31,
+        "TP": 4,
+        "FN": 95,
+        "FP": 0,
+        "repeat_alarms": 0,
+        "sensitivity": 0.040404,
+        "sensitivity_wilson95": [
+          0.015823,
+          0.09932
+        ],
+        "specificity": 1.0,
+        "precision": 1.0,
+        "precision_wilson95": [
+          0.510109,
+          1.0
+        ],
+        "non_fall_hours": 0.3891,
+        "false_alarms_per_hour": 0.0,
+        "false_alarms_per_hour_exact95": [
+          0.0,
+          9.480273
+        ],
+        "latency_s_median": 0.56
+      }
+    }
+  ]
+}

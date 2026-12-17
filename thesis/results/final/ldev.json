@@ -1,0 +1,16 @@
+{
+  "ldev_px": 298.23,
+  "per_track": [
+    {
+      "recording": "fall_test1",
+      "track": 1,
+      "reference_torso_px": 547.3
+    },
+    {
+      "recording": "Fall2_Cam4",
+      "track": 1,
+      "reference_torso_px": 49.16
+    }
+  ],
+  "note": "median of per-track reference torso lengths over the development recordings"
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fall-detection dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Fall-detection dashboard</h1>
+        <p class="subtitle">Explainable pose rules, evaluated on UR Fall and Le2i</p>
+      </div>
+    </div>
+    <div class="status" id="status">
+      <span class="pill">Loading status…</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-view="results" role="tab">Results</button>
+    <button class="tab" data-view="compare" role="tab">Compare scenarios</button>
+    <button class="tab" data-view="sweep" role="tab">Threshold sweep</button>
+    <button class="tab" data-view="scenes" role="tab">Le2i by scene</button>
+    <button class="tab" data-view="paired" role="tab">Paired tests</button>
+    <button class="tab" data-view="live" role="tab">Live video</button>
+  </nav>
+
+  <main>
+    <!-- Results -->
+    <section class="view active" id="view-results">
+      <div class="toolbar">
+        <label>Dataset <select id="results-dataset"></select></label>
+        <label>Merge setting
+          <select id="results-merge">
+            <option value="app">App rule (as in the application)</option>
+            <option value="merge">Alarms one second apart joined</option>
+          </select>
+        </label>
+      </div>
+      <div class="card">
+        <h2 id="results-title">Configurations</h2>
+        <div id="results-table"></div>
+      </div>
+      <div class="explain card">
+        <h2>How to read these numbers</h2>
+        <dl>
+          <dt>Sensitivity</dt><dd>Share of falls that raise an alarm between the labelled fall start and two seconds after the labelled end.</dd>
+          <dt>Specificity</dt><dd>Share of daily-activity videos with no alarm at all.</dd>
+          <dt>Precision</dt><dd>Share of alarms that fall inside a fall window.</dd>
+          <dt>False alarms per hour</dt><dd>Alarms outside fall windows per hour of non-fall video. Intervals are exact Poisson 95% intervals.</dd>
+          <dt>Latency</dt><dd>Median time from the labelled end of a fall to its first alarm. Negative values mean the alarm came before the labelled end.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Compare -->
+    <section class="view" id="view-compare">
+      <div class="card">
+        <h2>Pick scenarios to compare <span class="muted">(up to six)</span></h2>
+        <div id="compare-picker" class="picker"></div>
+      </div>
+      <div class="card">
+        <h2>Sensitivity against false alarms per hour</h2>
+        <p class="muted small">Up and to the left is better. The horizontal axis is logarithmic. Bars show 95% intervals for sensitivity. Circles are UR Fall, triangles are Le2i.</p>
+        <div id="compare-chart"></div>
+      </div>
+      <div class="card">
+        <div id="compare-table"></div>
+      </div>
+    </section>
+
+    <!-- Threshold sweep -->
+    <section class="view" id="view-sweep">
+      <div class="toolbar">
+        <label>Dataset <select id="sweep-dataset"></select></label>
+        <label>Configuration <select id="sweep-config"></select></label>
+        <label>Threshold <select id="sweep-threshold"></select></label>
+      </div>
+      <div class="card">
+        <p class="muted small" id="sweep-note"></p>
+        <div class="two-up">
+          <div><h3>Sensitivity</h3><div id="sweep-sens"></div></div>
+          <div><h3>False alarms per hour</h3><div id="sweep-fph"></div></div>
+        </div>
+      </div>
+      <div class="card"><div id="sweep-table"></div></div>
+    </section>
+
+    <!-- Le2i by scene -->
+    <section class="view" id="view-scenes">
+      <div class="toolbar">
+        <label class="check"><input type="checkbox" id="scenes-all"> Show C2 and C4 too (not interpreted on Le2i)</label>
+      </div>
+      <div class="card">
+        <h2>Le2i results by annotated scene</h2>
+        <p class="muted small">Scene is the only grouping the datasets support. Distance and lighting are not recorded. Coffee_room_01 and Home_01 have no daily-activity videos, so their false-alarm rates rest on fall-video time outside the fall windows.</p>
+        <div id="scenes-chart"></div>
+        <div id="scenes-table"></div>
+      </div>
+    </section>
+
+    <!-- Paired tests -->
+    <section class="view" id="view-paired">
+      <div class="card">
+        <h2>Paired tests on the falls each pair detects</h2>
+        <p class="muted small">Exact McNemar tests on the same falls. Only falls that one configuration detects and the other misses count.</p>
+        <div id="paired-table"></div>
+      </div>
+    </section>
+
+    <!-- Live -->
+    <section class="view" id="view-live">
+      <div class="live-grid">
+        <div class="card">
+          <h2>Run the prototype on a video</h2>
+          <p class="muted small">The application's detector and tracker run on the video, then the fall rules apply with the settings below. Detections are cached, so you can try other settings on the same clip without waiting again.</p>
+          <div id="live-problem" class="notice" hidden></div>
+
+          <label class="field">Video
+            <select id="live-video"></select>
+          </label>
+          <label class="field">Or upload a video
+            <input type="file" id="live-upload" accept=".mp4,.avi,.mov,.mkv">
+          </label>
+
+          <label class="field">Configuration
+            <select id="live-config"></select>
+            <span class="hint" id="live-config-hint"></span>
+          </label>
+
+          <fieldset class="params">
+            <legend>Thresholds <button type="button" class="link" id="live-reset">Reset to defaults</button></legend>
+            <div id="live-params"></div>
+          </fieldset>
+
+          <label class="check"><input type="checkbox" id="live-merge"> Join alarms one second apart on the same track</label>
+
+          <div class="actions">
+            <button class="primary" id="live-run">Run</button>
+            <span id="live-message" class="muted"></span>
+          </div>
+          <div class="progress" hidden id="live-progress-wrap"><div class="bar" id="live-progress"></div></div>
+        </div>
+
+        <div class="card" id="live-result">
+          <h2>Result</h2>
+          <p class="muted">Run a scenario to see its alarms here.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h2>Scenario runs this session</h2>
+          <button class="link" id="runs-clear">Clear</button>
+        </div>
+        <p class="muted small">Each run is kept here so you can compare settings on the same clip. The list is cleared when you reload the page.</p>
+        <div id="runs-table"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Local dashboard. Results come from <code>thesis/results/final</code>; live runs use the application's detector in <code>vision-worker/app</code>.
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

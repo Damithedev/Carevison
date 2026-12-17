@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "UR Fall cam0 RGB",
+    "comparison": "C1 vs C2",
+    "falls": 30,
+    "detected_by_first_only": 1,
+    "detected_by_second_only": 7,
+    "p_exact": 0.0703125
+  },
+  {
+    "dataset": "UR Fall cam0 RGB",
+    "comparison": "C1 vs C3",
+    "falls": 30,
+    "detected_by_first_only": 16,
+    "detected_by_second_only": 0,
+    "p_exact": 3.0517578125e-05
+  },
+  {
+    "dataset": "UR Fall cam0 RGB",
+    "comparison": "C1 vs C4",
+    "falls": 30,
+    "detected_by_first_only": 17,
+    "detected_by_second_only": 0,
+    "p_exact": 1.52587890625e-05
+  },
+  {
+    "dataset": "Le2i",
+    "comparison": "C1 vs C2",
+    "falls": 99,
+    "detected_by_first_only": 0,
+    "detected_by_second_only": 58,
+    "p_exact": 6.938893903907228e-18
+  },
+  {
+    "dataset": "Le2i",
+    "comparison": "C1 vs C3",
+    "falls": 99,
+    "detected_by_first_only": 8,
+    "detected_by_second_only": 0,
+    "p_exact": 0.0078125
+  },
+  {
+    "dataset": "Le2i",
+    "comparison": "C1 vs C4",
+    "falls": 99,
+    "detected_by_first_only": 16,
+    "detected_by_second_only": 4,
+    "p_exact": 0.01181793212890625
+  }
+]

@@ -1,0 +1,4 @@
+# Packages for the dashboard's live video page, on top of the application's requirements.
+# The Results pages need only the Python standard library.
+-r ../requirements.txt
+scipy
